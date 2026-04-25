@@ -5,6 +5,7 @@ import com.escort.entity.User;
 import com.escort.service.UserService;
 import com.escort.service.WxService;
 import com.escort.utils.JwtUtil;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -17,13 +18,10 @@ import java.util.Map;
 @RequestMapping("/user")
 public class UserController {
 
-    private final WxService wxService;
-    private final UserService userService;
-
-    public UserController(WxService wxService, UserService userService) {
-        this.wxService = wxService;
-        this.userService = userService;
-    }
+    @Autowired
+    private WxService wxService;
+    @Autowired
+    private UserService userService;
 
     @PostMapping("/login")
     public Result<?> login(@RequestParam String code) {
