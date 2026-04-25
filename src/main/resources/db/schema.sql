@@ -132,7 +132,7 @@ CREATE TABLE payment (
     pay_no VARCHAR(64) COMMENT '支付流水号',
     pay_channel VARCHAR(32) COMMENT '支付渠道（微信/支付宝）',
     pay_amount DECIMAL(10,2) COMMENT '支付金额',
-    pay_status TINYINT COMMENT '支付状态',
+    pay_status TINYINT COMMENT '支付状态：0未支付 1已支付',
     notify_data TEXT COMMENT '支付回调原始数据',
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',

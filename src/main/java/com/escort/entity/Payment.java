@@ -1,5 +1,7 @@
 package com.escort.entity;
 
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -21,6 +23,7 @@ public class Payment {
     /**
      * 支付ID
      */
+    @TableId(type = IdType.ASSIGN_ID)
     private Long id;
 
     /**
@@ -49,7 +52,7 @@ public class Payment {
     private BigDecimal payAmount;
 
     /**
-     * 支付状态
+     * 支付状态：0未支付 1已支付
      */
     private Integer payStatus;
 

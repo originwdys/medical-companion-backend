@@ -23,9 +23,9 @@ public class OrderController {
     private OrderService orderService;
 
     @PostMapping("/create")
-    public Result<OrderVO> create(@Valid @RequestBody OrderCreateReq orderCreateReq) {
+    public Result<OrderVO> create(@Valid @RequestBody OrderCreateReq req) {
         Long userId = UserContextUtil.getCurrentUserId();
-        OrderMain order = orderService.createOrder(orderCreateReq, userId);
+        OrderMain order = orderService.createOrder(req, userId);
         return Result.success(VoConvertUtil.convertToOrderVO(order));
     }
 
