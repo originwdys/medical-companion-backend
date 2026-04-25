@@ -56,7 +56,7 @@ public class Hospital {
     /**
      * 状态：1启用 0禁用
      */
-    private Byte status;
+    private Integer status;
 
     /**
      * 创建时间

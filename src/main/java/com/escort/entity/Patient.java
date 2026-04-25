@@ -45,7 +45,7 @@ public class Patient {
     /**
      * 性别：0女 1男
      */
-    private Byte gender;
+    private Integer gender;
 
     /**
      * 与用户关系
@@ -55,7 +55,7 @@ public class Patient {
     /**
      * 是否默认就诊人
      */
-    private Byte isDefault;
+    private Integer isDefault;
 
     /**
      * 创建时间

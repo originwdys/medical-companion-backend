@@ -51,7 +51,7 @@ public class Payment {
     /**
      * 支付状态
      */
-    private Byte payStatus;
+    private Integer payStatus;
 
     /**
      * 支付回调原始数据

@@ -50,7 +50,7 @@ public class User {
     /**
      * 状态：1正常 0禁用
      */
-    private Byte status;
+    private Integer status;
 
     /**
      * 创建时间

@@ -35,7 +35,7 @@ public class OrderCompanion {
     /**
      * 状态
      */
-    private Byte status;
+    private Integer status;
 
     /**
      * 创建时间

@@ -30,12 +30,12 @@ public class OrderLog {
     /**
      * 原状态
      */
-    private Byte fromStatus;
+    private Integer fromStatus;
 
     /**
      * 目标状态
      */
-    private Byte toStatus;
+    private Integer toStatus;
 
     /**
      * 操作人

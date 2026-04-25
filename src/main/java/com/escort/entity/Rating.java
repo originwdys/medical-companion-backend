@@ -35,7 +35,7 @@ public class Rating {
     /**
      * 评分（1-5）
      */
-    private Byte score;
+    private Integer score;
 
     /**
      * 评价内容

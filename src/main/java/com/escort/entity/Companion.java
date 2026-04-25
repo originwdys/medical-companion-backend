@@ -46,7 +46,7 @@ public class Companion {
     /**
      * 状态：1在职 0离线
      */
-    private Byte status;
+    private Integer status;
 
     /**
      * 评分

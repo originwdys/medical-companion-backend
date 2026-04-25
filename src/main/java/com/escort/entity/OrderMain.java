@@ -25,6 +25,11 @@ public class OrderMain {
     private Long id;
 
     /**
+     * 订单号（唯一）
+     */
+    private String orderNo;
+
+    /**
      * 用户ID
      */
     private Long userId;
@@ -93,7 +98,7 @@ public class OrderMain {
     /**
      * 是否删除
      */
-    private Byte isDeleted;
+    private Integer isDeleted;
 
     /**
      * 创建时间
