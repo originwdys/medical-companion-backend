@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.escort.mapper.CompanionMapper">
+  <resultMap id="BaseResultMap" type="com.escort.entity.Companion">
+    <!--@mbg.generated-->
+    <!--@Table medical_companion.companion-->
+    <id column="id" property="id" />
+    <result column="name" property="name" />
+    <result column="phone" property="phone" />
+    <result column="id_card" property="idCard" />
+    <result column="level" property="level" />
+    <result column="status" property="status" />
+    <result column="rating" property="rating" />
+    <result column="service_count" property="serviceCount" />
+    <result column="created_at" property="createdAt" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, `name`, phone, id_card, `level`, `status`, rating, service_count, created_at
+  </sql>
+  <update id="updateByPrimaryKeySelective" parameterType="com.escort.entity.Companion">
+    <!--@mbg.generated-->
+    update medical_companion.companion
+    <set>
+      <if test="name != null">
+        `name` = #{name},
+      </if>
+      <if test="phone != null">
+        phone = #{phone},
+      </if>
+      <if test="idCard != null">
+        id_card = #{idCard},
+      </if>
+      <if test="level != null">
+        `level` = #{level},
+      </if>
+      <if test="status != null">
+        `status` = #{status},
+      </if>
+      <if test="rating != null">
+        rating = #{rating},
+      </if>
+      <if test="serviceCount != null">
+        service_count = #{serviceCount},
+      </if>
+      <if test="createdAt != null">
+        created_at = #{createdAt},
+      </if>
+    </set>
+    where id = #{id}
+  </update>
+</mapper>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.escort.mapper.PatientMapper">
+  <resultMap id="BaseResultMap" type="com.escort.entity.Patient">
+    <!--@mbg.generated-->
+    <!--@Table medical_companion.patient-->
+    <id column="id" property="id" />
+    <result column="user_id" property="userId" />
+    <result column="name" property="name" />
+    <result column="phone" property="phone" />
+    <result column="id_card" property="idCard" />
+    <result column="gender" property="gender" />
+    <result column="relation" property="relation" />
+    <result column="is_default" property="isDefault" />
+    <result column="created_at" property="createdAt" />
+    <result column="updated_at" property="updatedAt" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, user_id, `name`, phone, id_card, gender, relation, is_default, created_at, updated_at
+  </sql>
+  <update id="updateByPrimaryKeySelective" parameterType="com.escort.entity.Patient">
+    <!--@mbg.generated-->
+    update medical_companion.patient
+    <set>
+      <if test="userId != null">
+        user_id = #{userId},
+      </if>
+      <if test="name != null">
+        `name` = #{name},
+      </if>
+      <if test="phone != null">
+        phone = #{phone},
+      </if>
+      <if test="idCard != null">
+        id_card = #{idCard},
+      </if>
+      <if test="gender != null">
+        gender = #{gender},
+      </if>
+      <if test="relation != null">
+        relation = #{relation},
+      </if>
+      <if test="isDefault != null">
+        is_default = #{isDefault},
+      </if>
+      <if test="createdAt != null">
+        created_at = #{createdAt},
+      </if>
+      <if test="updatedAt != null">
+        updated_at = #{updatedAt},
+      </if>
+    </set>
+    where id = #{id}
+  </update>
+</mapper>

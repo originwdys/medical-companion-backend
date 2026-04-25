@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.escort.mapper.OrderCompanionMapper">
+  <resultMap id="BaseResultMap" type="com.escort.entity.OrderCompanion">
+    <!--@mbg.generated-->
+    <!--@Table medical_companion.order_companion-->
+    <id column="id" property="id" />
+    <result column="order_id" property="orderId" />
+    <result column="companion_id" property="companionId" />
+    <result column="status" property="status" />
+    <result column="created_at" property="createdAt" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, order_id, companion_id, `status`, created_at
+  </sql>
+  <update id="updateByPrimaryKeySelective" parameterType="com.escort.entity.OrderCompanion">
+    <!--@mbg.generated-->
+    update medical_companion.order_companion
+    <set>
+      <if test="orderId != null">
+        order_id = #{orderId},
+      </if>
+      <if test="companionId != null">
+        companion_id = #{companionId},
+      </if>
+      <if test="status != null">
+        `status` = #{status},
+      </if>
+      <if test="createdAt != null">
+        created_at = #{createdAt},
+      </if>
+    </set>
+    where id = #{id}
+  </update>
+</mapper>

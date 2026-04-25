@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.escort.mapper.OrderMainMapper">
+  <resultMap id="BaseResultMap" type="com.escort.entity.OrderMain">
+    <!--@mbg.generated-->
+    <!--@Table medical_companion.order_main-->
+    <id column="id" property="id" />
+    <result column="order_no" property="orderNo" />
+    <result column="user_id" property="userId" />
+    <result column="patient_id" property="patientId" />
+    <result column="hospital_id" property="hospitalId" />
+    <result column="service_type" property="serviceType" />
+    <result column="status" property="status" />
+    <result column="pay_status" property="payStatus" />
+    <result column="total_amount" property="totalAmount" />
+    <result column="pay_amount" property="payAmount" />
+    <result column="appointment_time" property="appointmentTime" />
+    <result column="contact_name" property="contactName" />
+    <result column="contact_phone" property="contactPhone" />
+    <result column="remark" property="remark" />
+    <result column="version" property="version" />
+    <result column="is_deleted" property="isDeleted" />
+    <result column="created_at" property="createdAt" />
+    <result column="updated_at" property="updatedAt" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, order_no, user_id, patient_id, hospital_id, service_type, `status`, pay_status, 
+    total_amount, pay_amount, appointment_time, contact_name, contact_phone, remark, 
+    version, is_deleted, created_at, updated_at
+  </sql>
+  <update id="updateByPrimaryKeySelective" parameterType="com.escort.entity.OrderMain">
+    <!--@mbg.generated-->
+    update medical_companion.order_main
+    <set>
+      <if test="orderNo != null">
+        order_no = #{orderNo},
+      </if>
+      <if test="userId != null">
+        user_id = #{userId},
+      </if>
+      <if test="patientId != null">
+        patient_id = #{patientId},
+      </if>
+      <if test="hospitalId != null">
+        hospital_id = #{hospitalId},
+      </if>
+      <if test="serviceType != null">
+        service_type = #{serviceType},
+      </if>
+      <if test="status != null">
+        `status` = #{status},
+      </if>
+      <if test="payStatus != null">
+        pay_status = #{payStatus},
+      </if>
+      <if test="totalAmount != null">
+        total_amount = #{totalAmount},
+      </if>
+      <if test="payAmount != null">
+        pay_amount = #{payAmount},
+      </if>
+      <if test="appointmentTime != null">
+        appointment_time = #{appointmentTime},
+      </if>
+      <if test="contactName != null">
+        contact_name = #{contactName},
+      </if>
+      <if test="contactPhone != null">
+        contact_phone = #{contactPhone},
+      </if>
+      <if test="remark != null">
+        remark = #{remark},
+      </if>
+      <if test="version != null">
+        version = #{version},
+      </if>
+      <if test="isDeleted != null">
+        is_deleted = #{isDeleted},
+      </if>
+      <if test="createdAt != null">
+        created_at = #{createdAt},
+      </if>
+      <if test="updatedAt != null">
+        updated_at = #{updatedAt},
+      </if>
+    </set>
+    where id = #{id}
+  </update>
+</mapper>
