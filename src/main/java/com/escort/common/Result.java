@@ -13,11 +13,11 @@ public class Result<T> {
     private String message;
     private T data;
 
-    public static <T> Result<T> success(T data){
+    public static <T> Result<T> success(T data) {
         return new Result<>(200, "success", data);
     }
 
-    public static Result<?> fail(String msg){
+    public static Result<?> fail(String msg) {
         return new Result<>(500, msg, null);
     }
 }
