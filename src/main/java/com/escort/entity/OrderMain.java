@@ -1,6 +1,7 @@
 package com.escort.entity;
 
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.Version;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -24,11 +25,6 @@ public class OrderMain {
     private Long id;
 
     /**
-     * 订单号（唯一）
-     */
-    private String orderNo;
-
-    /**
      * 用户ID
      */
     private Long userId;
@@ -46,17 +42,17 @@ public class OrderMain {
     /**
      * 服务类型（1陪诊 2代办等）
      */
-    private Byte serviceType;
+    private Integer serviceType;
 
     /**
      * 订单状态（待支付/已支付/服务中/完成/关闭/退款）
      */
-    private Byte status;
+    private Integer status;
 
     /**
      * 支付状态：0未支付 1已支付
      */
-    private Byte payStatus;
+    private Integer payStatus;
 
     /**
      * 订单总金额
@@ -91,6 +87,7 @@ public class OrderMain {
     /**
      * 乐观锁版本号
      */
+    @Version
     private Integer version;
 
     /**
