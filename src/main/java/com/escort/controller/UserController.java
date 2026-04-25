@@ -1,6 +1,9 @@
 package com.escort.controller;
 
 import com.escort.common.Result;
+import com.escort.entity.User;
+import com.escort.service.UserService;
+import com.escort.service.WxService;
 import com.escort.utils.JwtUtil;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -14,17 +17,33 @@ import java.util.Map;
 @RequestMapping("/user")
 public class UserController {
 
+    private final WxService wxService;
+    private final UserService userService;
+
+    public UserController(WxService wxService, UserService userService) {
+        this.wxService = wxService;
+        this.userService = userService;
+    }
+
     @PostMapping("/login")
     public Result<?> login(@RequestParam String code) {
-        // 模拟微信登录逻辑，实际应调用微信接口获取 openid
-        // 这里假设 code 为 test_code 时登录成功，userId 为 1
+        // 1. 根据 code 获取微信 openid
+        String openid;
         if ("test_code".equals(code)) {
-            String token = JwtUtil.generateToken(1L);
-            Map<String, Object> data = new HashMap<>();
-            data.put("token", token);
-            data.put("userId", 1L);
-            return Result.success(data);
+            openid = "test_openid_123";
+        } else {
+            openid = wxService.getOpenid(code);
         }
-        return Result.fail("登录失败：无效的 code");
+
+        // 2. 获取或创建用户信息
+        User user = userService.getOrCreateByOpenid(openid);
+
+        // 3. 生成 JWT 令牌
+        String token = JwtUtil.generateToken(user.getId());
+
+        Map<String, Object> data = new HashMap<>();
+        data.put("token", token);
+        data.put("user", user);
+        return Result.success(data);
     }
 }
