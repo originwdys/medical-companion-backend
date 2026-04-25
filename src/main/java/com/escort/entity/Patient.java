@@ -35,7 +35,6 @@ public class Patient {
     /**
      * 手机号
      */
-    @com.fasterxml.jackson.databind.annotation.JsonSerialize(using = com.escort.config.PhoneMaskSerializer.class)
     private String phone;
 
     /**

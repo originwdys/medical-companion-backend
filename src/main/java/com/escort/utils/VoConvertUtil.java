@@ -1,7 +1,9 @@
 package com.escort.utils;
 
 import com.escort.entity.OrderMain;
+import com.escort.entity.Patient;
 import com.escort.vo.OrderVO;
+import com.escort.vo.PatientVO;
 import org.springframework.beans.BeanUtils;
 
 import java.util.List;
@@ -39,6 +41,41 @@ public class VoConvertUtil {
         }
         return orderMainList.stream()
                 .map(VoConvertUtil::convertToOrderVO)
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * Patient转PatientVO
+     *
+     * @param patient 就诊人实体
+     * @return 就诊人VO
+     */
+    public static PatientVO convertToPatientVO(Patient patient) {
+        if (patient == null) {
+            return null;
+        }
+        PatientVO patientVO = new PatientVO();
+        BeanUtils.copyProperties(patient, patientVO);
+
+        // 应用数据脱敏
+        patientVO.setPhone(DataMaskUtil.maskPhone(patient.getPhone()));
+        patientVO.setIdCard(DataMaskUtil.maskIdCard(patient.getIdCard()));
+
+        return patientVO;
+    }
+
+    /**
+     * Patient列表转PatientVO列表
+     *
+     * @param patientList 就诊人实体列表
+     * @return 就诊人VO列表
+     */
+    public static List<PatientVO> convertToPatientVOList(List<Patient> patientList) {
+        if (patientList == null) {
+            return null;
+        }
+        return patientList.stream()
+                .map(VoConvertUtil::convertToPatientVO)
                 .collect(Collectors.toList());
     }
 }

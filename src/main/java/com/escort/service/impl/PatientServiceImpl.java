@@ -1,9 +1,11 @@
 package com.escort.service.impl;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.escort.dto.PatientSaveReq;
 import com.escort.entity.Patient;
 import com.escort.mapper.PatientMapper;
 import com.escort.service.PatientService;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -40,17 +42,29 @@ public class PatientServiceImpl implements PatientService {
 
     @Override
     @Transactional
-    public boolean saveOrUpdatePatient(Patient patient) {
+    public boolean saveOrUpdatePatient(PatientSaveReq req, Long userId) {
+        // 将DTO转换为Entity
+        Patient patient = new Patient();
+        BeanUtils.copyProperties(req, patient);
+
+        // 设置系统字段
+        patient.setUserId(userId);
+
         // 如果设置为默认就诊人，先取消该用户其他默认就诊人
         if (patient.getIsDefault() != null && patient.getIsDefault() == 1) {
             patientMapper.update(null, Wrappers.<Patient>lambdaUpdate()
-                    .eq(Patient::getUserId, patient.getUserId())
+                    .eq(Patient::getUserId, userId)
                     .set(Patient::getIsDefault, 0));
         }
 
         if (patient.getId() == null) {
             return patientMapper.insert(patient) > 0;
         } else {
+            // 更新时校验权限
+            Patient existPatient = patientMapper.selectById(patient.getId());
+            if (existPatient == null || !existPatient.getUserId().equals(userId)) {
+                throw new RuntimeException("无权修改该就诊人");
+            }
             return patientMapper.updateById(patient) > 0;
         }
     }
