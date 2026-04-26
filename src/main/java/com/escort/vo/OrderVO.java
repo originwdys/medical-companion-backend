@@ -1,5 +1,6 @@
 package com.escort.vo;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -15,65 +16,42 @@ import java.util.Date;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
+@Schema(description = "订单响应")
 public class OrderVO {
 
-    /**
-     * 订单ID
-     */
+    @Schema(description = "订单ID", example = "1")
     private Long id;
 
-    /**
-     * 订单号
-     */
+    @Schema(description = "订单号", example = "ORD202604260001")
     private String orderNo;
 
-    /**
-     * 服务类型（1陪诊 2代办等）
-     */
+    @Schema(description = "服务类型：1陪诊 2代办等", example = "1")
     private Integer serviceType;
 
-    /**
-     * 订单状态
-     */
+    @Schema(description = "订单状态", example = "1")
     private Integer status;
 
-    /**
-     * 支付状态：0未支付 1已支付
-     */
+    @Schema(description = "支付状态：0未支付 1已支付", example = "1")
     private Integer payStatus;
 
-    /**
-     * 订单总金额
-     */
+    @Schema(description = "订单总金额", example = "199.00")
     private BigDecimal totalAmount;
 
-    /**
-     * 实际支付金额
-     */
+    @Schema(description = "实际支付金额", example = "199.00")
     private BigDecimal payAmount;
 
-    /**
-     * 预约时间
-     */
+    @Schema(description = "预约时间", example = "2026-06-01T10:00:00.000+08:00")
     private Date appointmentTime;
 
-    /**
-     * 联系人
-     */
+    @Schema(description = "联系人", example = "张三")
     private String contactName;
 
-    /**
-     * 联系电话
-     */
+    @Schema(description = "联系电话", example = "13800000000")
     private String contactPhone;
 
-    /**
-     * 备注
-     */
+    @Schema(description = "备注", example = "需要轮椅协助")
     private String remark;
 
-    /**
-     * 创建时间
-     */
+    @Schema(description = "创建时间", example = "2026-04-26T10:00:00.000+08:00")
     private Date createdAt;
 }

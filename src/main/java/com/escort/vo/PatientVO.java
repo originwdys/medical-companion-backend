@@ -1,5 +1,6 @@
 package com.escort.vo;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -14,45 +15,30 @@ import java.util.Date;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
+@Schema(description = "就诊人响应")
 public class PatientVO {
 
-    /**
-     * 就诊人ID
-     */
+    @Schema(description = "就诊人ID", example = "1")
     private Long id;
 
-    /**
-     * 姓名
-     */
+    @Schema(description = "姓名", example = "李四")
     private String name;
 
-    /**
-     * 手机号（已脱敏）
-     */
+    @Schema(description = "手机号（已脱敏）", example = "138****0000")
     private String phone;
 
-    /**
-     * 身份证号（已脱敏）
-     */
+    @Schema(description = "身份证号（已脱敏）", example = "110101**********234")
     private String idCard;
 
-    /**
-     * 性别：0女 1男
-     */
+    @Schema(description = "性别：0女 1男", example = "1")
     private Integer gender;
 
-    /**
-     * 与用户关系
-     */
+    @Schema(description = "与用户关系", example = "本人")
     private String relation;
 
-    /**
-     * 是否默认就诊人：0否 1是
-     */
+    @Schema(description = "是否默认就诊人：0否 1是", example = "1")
     private Integer isDefault;
 
-    /**
-     * 创建时间
-     */
+    @Schema(description = "创建时间", example = "2026-04-26T10:00:00.000+08:00")
     private Date createdAt;
 }

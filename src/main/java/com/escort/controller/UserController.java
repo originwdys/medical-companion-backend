@@ -5,6 +5,9 @@ import com.escort.entity.User;
 import com.escort.service.UserService;
 import com.escort.service.WxService;
 import com.escort.utils.JwtUtil;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -16,6 +19,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/user")
+@Tag(name = "用户")
 public class UserController {
 
     @Autowired
@@ -24,7 +28,8 @@ public class UserController {
     private UserService userService;
 
     @PostMapping("/login")
-    public Result<?> login(@RequestParam String code) {
+    @Operation(summary = "微信登录", description = "使用微信小程序 code 换取 openid，并返回 JWT token", security = {})
+    public Result<?> login(@Parameter(description = "微信小程序 wx.login() 返回的 code", required = true) @RequestParam String code) {
         // 1. 根据 code 获取微信 openid
         String openid;
         if ("test_code".equals(code)) {
