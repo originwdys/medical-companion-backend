@@ -7,7 +7,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 /**
  * 订单响应VO
@@ -40,8 +40,8 @@ public class OrderVO {
     @Schema(description = "实际支付金额", example = "199.00")
     private BigDecimal payAmount;
 
-    @Schema(description = "预约时间", example = "2026-06-01T10:00:00.000+08:00")
-    private Date appointmentTime;
+    @Schema(description = "预约时间", example = "2026-06-01 10:00:00")
+    private LocalDateTime appointmentTime;
 
     @Schema(description = "联系人", example = "张三")
     private String contactName;
@@ -52,6 +52,6 @@ public class OrderVO {
     @Schema(description = "备注", example = "需要轮椅协助")
     private String remark;
 
-    @Schema(description = "创建时间", example = "2026-04-26T10:00:00.000+08:00")
-    private Date createdAt;
+    @Schema(description = "创建时间", example = "2026-04-26 10:00:00")
+    private LocalDateTime createdAt;
 }

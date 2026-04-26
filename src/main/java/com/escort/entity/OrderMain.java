@@ -8,7 +8,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 /**
  * 订单主表
@@ -72,7 +72,7 @@ public class OrderMain {
     /**
      * 预约时间
      */
-    private Date appointmentTime;
+    private LocalDateTime appointmentTime;
 
     /**
      * 联系人
@@ -103,10 +103,10 @@ public class OrderMain {
     /**
      * 创建时间
      */
-    private Date createdAt;
+    private LocalDateTime createdAt;
 
     /**
      * 更新时间
      */
-    private Date updatedAt;
+    private LocalDateTime updatedAt;
 }

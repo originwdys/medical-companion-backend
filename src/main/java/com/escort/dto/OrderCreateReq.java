@@ -10,7 +10,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 /**
  * 订单创建请求DTO
@@ -40,8 +40,8 @@ public class OrderCreateReq {
 
     @NotNull(message = "预约时间不能为空")
     @Future(message = "预约时间必须是未来时间")
-    @Schema(description = "预约时间", example = "2026-06-01T10:00:00.000+08:00")
-    private Date appointmentTime;
+    @Schema(description = "预约时间", example = "2026-06-01 10:00:00")
+    private LocalDateTime appointmentTime;
 
     @NotNull(message = "联系人不能为空")
     @Schema(description = "联系人姓名", example = "张三")

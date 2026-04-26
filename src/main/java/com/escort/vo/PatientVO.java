@@ -6,7 +6,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 
 /**
  * 就诊人响应VO
@@ -39,6 +39,6 @@ public class PatientVO {
     @Schema(description = "是否默认就诊人：0否 1是", example = "1")
     private Integer isDefault;
 
-    @Schema(description = "创建时间", example = "2026-04-26T10:00:00.000+08:00")
-    private Date createdAt;
+    @Schema(description = "创建时间", example = "2026-04-26 10:00:00")
+    private LocalDateTime createdAt;
 }
