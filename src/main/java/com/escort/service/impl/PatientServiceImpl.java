@@ -3,6 +3,8 @@ package com.escort.service.impl;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.escort.dto.PatientSaveReq;
 import com.escort.entity.Patient;
+import com.escort.enums.ResultCodeEnum;
+import com.escort.exception.BizException;
 import com.escort.mapper.PatientMapper;
 import com.escort.service.PatientService;
 import org.springframework.beans.BeanUtils;
@@ -35,7 +37,7 @@ public class PatientServiceImpl implements PatientService {
     public void deleteById(Long id, Long userId) {
         Patient patient = patientMapper.selectById(id);
         if (patient == null || !patient.getUserId().equals(userId)) {
-            throw new RuntimeException("无权删除该就诊人");
+            throw new BizException(ResultCodeEnum.FORBIDDEN, "无权删除该就诊人");
         }
         patientMapper.deleteById(id);
     }
@@ -63,7 +65,7 @@ public class PatientServiceImpl implements PatientService {
             // 更新时校验权限
             Patient existPatient = patientMapper.selectById(patient.getId());
             if (existPatient == null || !existPatient.getUserId().equals(userId)) {
-                throw new RuntimeException("无权修改该就诊人");
+                throw new BizException(ResultCodeEnum.FORBIDDEN, "无权修改该就诊人");
             }
             return patientMapper.updateById(patient) > 0;
         }

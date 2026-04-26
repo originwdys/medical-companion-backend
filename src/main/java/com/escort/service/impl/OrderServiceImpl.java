@@ -4,6 +4,8 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.escort.dto.OrderCreateReq;
 import com.escort.entity.OrderMain;
 import com.escort.enums.OrderStatusEnum;
+import com.escort.enums.ResultCodeEnum;
+import com.escort.exception.BizException;
 import com.escort.mapper.OrderMainMapper;
 import com.escort.service.OrderService;
 import org.springframework.beans.BeanUtils;
@@ -75,7 +77,7 @@ public class OrderServiceImpl implements OrderService {
     public OrderMain getOrderById(Long orderId, Long userId) {
         OrderMain order = orderMainMapper.selectById(orderId);
         if (order == null || !order.getUserId().equals(userId)) {
-            throw new RuntimeException("订单不存在或无权访问");
+            throw new BizException(ResultCodeEnum.NOT_FOUND, "订单不存在或无权访问");
         }
         return order;
     }

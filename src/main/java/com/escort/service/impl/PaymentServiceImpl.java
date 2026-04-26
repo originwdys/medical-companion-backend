@@ -4,6 +4,8 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.escort.entity.OrderMain;
 import com.escort.entity.Payment;
 import com.escort.enums.OrderStatusEnum;
+import com.escort.enums.ResultCodeEnum;
+import com.escort.exception.BizException;
 import com.escort.mapper.OrderMainMapper;
 import com.escort.mapper.PaymentMapper;
 import com.escort.service.PaymentService;
@@ -32,13 +34,13 @@ public class PaymentServiceImpl implements PaymentService {
     public Map<String, Object> createPayment(Long userId, Long orderId) {
         OrderMain order = orderMainMapper.selectById(orderId);
         if (order == null) {
-            throw new RuntimeException("订单不存在");
+            throw new BizException(ResultCodeEnum.NOT_FOUND, "订单不存在");
         }
         if (!order.getUserId().equals(userId)) {
-            throw new RuntimeException("无权支付该订单");
+            throw new BizException(ResultCodeEnum.FORBIDDEN, "无权支付该订单");
         }
         if (order.getStatus() != OrderStatusEnum.WAIT_PAY.getCode()) {
-            throw new RuntimeException("订单当前状态不可支付");
+            throw new BizException(ResultCodeEnum.BIZ_ERROR, "订单当前状态不可支付");
         }
 
         List<Payment> existing = paymentMapper.selectList(Wrappers.<Payment>lambdaQuery()
@@ -79,7 +81,7 @@ public class PaymentServiceImpl implements PaymentService {
     public boolean handleNotify(String orderNo, String payNo, String rawData) {
         Payment payment = paymentMapper.selectOne(Wrappers.<Payment>lambdaQuery().eq(Payment::getPayNo, payNo));
         if (payment == null) {
-            throw new RuntimeException("支付流水不存在");
+            throw new BizException(ResultCodeEnum.NOT_FOUND, "支付流水不存在");
         }
 
         if (payment.getPayStatus() != null && payment.getPayStatus() == 1) {
@@ -98,7 +100,7 @@ public class PaymentServiceImpl implements PaymentService {
 
         OrderMain order = orderMainMapper.selectOne(Wrappers.<OrderMain>lambdaQuery().eq(OrderMain::getOrderNo, orderNo));
         if (order == null) {
-            throw new RuntimeException("订单不存在");
+            throw new BizException(ResultCodeEnum.NOT_FOUND, "订单不存在");
         }
 
         if (order.getStatus() == OrderStatusEnum.PAID.getCode()) {
@@ -109,7 +111,7 @@ public class PaymentServiceImpl implements PaymentService {
         order.setPayStatus(1);
         int orderUpdated = orderMainMapper.updateById(order);
         if (orderUpdated == 0) {
-            throw new RuntimeException("订单状态更新失败，请重试");
+            throw new BizException(ResultCodeEnum.BIZ_ERROR, "订单状态更新失败，请重试");
         }
 
         subscribeMessageService.sendPaySuccess(order.getUserId(), order.getOrderNo());
